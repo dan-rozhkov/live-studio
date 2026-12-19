@@ -1,5 +1,10 @@
 import { defineConfig } from 'vitest/config';
 
+// Node 22+ ships a global localStorage that is undefined without --localstorage-file;
+// it shadows the DOM environment's localStorage, so tests that touch it crash.
+const nodeMajor = Number(process.versions.node.split('.')[0]);
+const execArgv = nodeMajor >= 22 ? ['--no-experimental-webstorage'] : [];
+
 export default defineConfig({
   resolve: {
     alias: {
@@ -13,6 +18,7 @@ export default defineConfig({
     noExternal: ['zustand'],
   },
   test: {
+    execArgv,
     environment: 'jsdom',
     coverage: {
       provider: 'v8',

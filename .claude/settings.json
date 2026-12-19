@@ -23,5 +23,18 @@
       "Bash(git push * -f*)",
       "Bash(npm publish*)"
     ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/stop-verify 'npm run -s test'",
+            "timeout": 900
+          }
+        ]
+      }
+    ]
   }
 }
